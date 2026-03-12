@@ -1,0 +1,97 @@
+#+title: org-graph.el
+#+author: org-graph
+#+language: en
+
+Visualize org-mode heading trees as a live Mind Map or WBS diagram,
+rendered with Emacs's built-in SVG — no external dependencies required.
+
+[[file:demo-mindmap.svg]]
+
+* Features
+
+- Global minor mode: opening any org file auto-displays a side diagram
+- Cursor tracking: the node for the heading at point is highlighted
+- Fold-aware: =TAB= / =S-TAB= fold state is reflected immediately
+- Two views: Mind Map (children balanced left/right) and WBS (top-down tree)
+- Zoom, refresh, and SVG/PNG export — fully keyboard-driven
+
+* Installation
+
+Add =org-graph.el= to your =load-path=:
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path "~/.emacs.d/lisp/")
+(require 'org-graph)
+#+end_src
+
+With =use-package= and =straight=:
+
+#+begin_src emacs-lisp
+(use-package org-graph
+  :straight (:type git :host github :repo "yourname/org-graph")
+  :after org)
+#+end_src
+
+* Usage
+
+Toggle the global mode:
+
+#+begin_src
+M-x org-graph-global-mode
+#+end_src
+
+Once enabled, switching to any org buffer automatically opens the diagram.
+
+** Keys (display buffer)
+
+| Key        | Action                                          |
+|------------+-------------------------------------------------|
+| =m= / =w=  | Switch view (Mind Map / WBS)                    |
+| =+= / =-=  | Zoom in / out (15% per step)                    |
+| =0=        | Reset zoom to 100%                              |
+| =r=        | Re-parse the org buffer and refresh             |
+| =e=        | Export as SVG                                   |
+| =s=        | Export as PNG (requires inkscape or rsvg-convert) |
+| =q=        | Close the display buffer                        |
+| =?=        | Show help                                       |
+
+* Customization
+
+All options are available via =M-x customize-group RET org-graph=.
+Common settings:
+
+#+begin_src emacs-lisp
+(setq org-graph-default-view     'mindmap   ; 'mindmap or 'wbs
+      org-graph-node-font-size   13
+      org-graph-level-gap        80          ; px between levels
+      org-graph-sibling-gap      16          ; px between siblings
+      org-graph-background-color "#1E1E2E"
+      org-graph-edge-color       "#6E6E99"
+      org-graph-export-directory "~/")
+#+end_src
+
+Node colors cycle by depth and can be overridden:
+
+#+begin_src emacs-lisp
+(setq org-graph-level-colors
+      '("#4C72B0" "#DD8452" "#55A868" "#C44E52"
+        "#8172B3" "#937860" "#DA8BC3" "#8C8C8C"))
+#+end_src
+
+* Requirements
+
+| Dependency              | Version | Notes                              |
+|-------------------------+---------+------------------------------------|
+| Emacs                   | ≥ 27.1  | Must be built with =--with-svg=    |
+| Org-mode                | ≥ 9.0   |                                    |
+| inkscape or rsvg-convert | optional | PNG export only                  |
+
+To verify SVG support:
+
+#+begin_src emacs-lisp
+(image-type-available-p 'svg)  ; => t
+#+end_src
+
+* License
+
+GPL-3.0

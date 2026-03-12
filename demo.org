@@ -1,0 +1,57 @@
+#+TITLE: org-graph Demo
+#+AUTHOR: demo
+
+* Project Management
+** Requirements
+*** User Research
+*** Competitor Analysis
+*** Specification
+**** Functional Requirements
+**** Non-functional Requirements
+** Design
+*** UI/UX Design
+**** Wireframes
+**** Visual Design
+*** Architecture
+**** Database Design
+**** API Design
+**** Frontend Architecture
+** Development
+*** Frontend
+**** Component Library
+**** Page Development
+**** Unit Tests
+*** Backend
+**** API Implementation
+**** Database
+**** Cache Layer
+*** DevOps
+**** CI/CD Pipeline
+**** Monitoring
+** Testing
+*** Functional Testing
+*** Performance Testing
+*** Security Testing
+** Release
+*** Canary Release
+*** Full Release
+*** Release Notes
+
+* Learning Plan
+** Programming Languages
+*** Emacs Lisp
+**** Syntax Basics
+**** Macros
+**** Package Development
+*** Rust
+**** Ownership
+**** Lifetimes
+**** Async Programming
+** Tools
+*** Emacs
+**** org-mode
+**** Magit
+*** Git
+** Reading
+*** Technical Books
+*** Papers
