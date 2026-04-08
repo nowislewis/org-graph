@@ -190,13 +190,36 @@ Leaves: (LEAF-FN node).  Internal nodes: (BRANCH-FN node cache)."
 
 ;;;; ── Layout – shared ────────────────────────────────────────────
 
+(defun org-graph--text-pixel-width (str font-size)
+  "Estimate the rendered pixel width of STR at FONT-SIZE.
+ For CJK characters (wide chars) use a factor of 1.0;
+ for ASCII/Latin use 0.62."
+  (let ((width 0.0))
+    (mapc (lambda (ch)
+            (cl-incf width
+                     (if (or (and (>= ch #x4E00) (<= ch #x9FFF))   ; CJK Unified
+                             (and (>= ch #x3000) (<= ch #x303F))   ; CJK Symbols
+                             (and (>= ch #xFF00) (<= ch #xFFEF))   ; Fullwidth
+                             (and (>= ch #x3400) (<= ch #x4DBF))   ; CJK Extension A
+                             (and (>= ch #x20000) (<= ch #x2A6DF)) ; CJK Extension B
+                             (and (>= ch #xF900) (<= ch #xFAFF))   ; CJK Compat
+                             (and (>= ch #x2E80) (<= ch #x2EFF))   ; CJK Radicals
+                             (and (>= ch #x31C0) (<= ch #x31EF))   ; CJK Strokes
+                             (and (>= ch #xAC00) (<= ch #xD7AF))   ; Hangul
+                             (and (>= ch #x3040) (<= ch #x30FF)))  ; Hiragana/Katakana
+                         (* font-size 1.24)
+                       (* font-size 0.62))))
+          str)
+    width))
+
 (defun org-graph--assign-sizes (root)
   "Set :w and :h on ROOT and all descendants based on label length."
   (org-graph--walk root
    (lambda (n)
      (setf (org-graph-node-w n)
-           (max 60 (+ (* (length (org-graph-node-title n))
-                         org-graph-node-font-size 0.62)
+           (max 60 (+ (org-graph--text-pixel-width
+                       (org-graph-node-title n)
+                       org-graph-node-font-size)
                       (* 2 org-graph-node-h-padding)))
            (org-graph-node-h n)
            (max 28 (+ org-graph-node-font-size
